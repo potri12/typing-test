@@ -2,28 +2,28 @@
 
 Test your typing speed with WPM tracking and accuracy.
 
-## Cara Pakai
+## How to Use
 
-**Langkah 1:** Buka file `index.html` di browser.
+**Step 1:** Open `index.html` in your browser.
 
-**Langkah 2:** Tutorial onboarding muncul pertama kali. Klik **Start Typing**.
+**Step 2:** An onboarding tutorial appears on first visit. Click **Start Typing**.
 
-**Langkah 3:** Pilih difficulty: **Easy**, **Medium**, atau **Hard**.
+**Step 3:** Choose difficulty: **Easy**, **Medium**, or **Hard**.
 
-**Langkah 4:** Mulai ketik di kolom input. Timer jalan otomatis.
+**Step 4:** Start typing in the input field. The timer starts automatically.
 
-**Langkah 5:** Huruf **hijau** = benar, **merah** = salah.
+**Step 5:** Green text = correct, Red text = wrong.
 
-**Langkah 6:** Liat **WPM** dan **Accuracy** di atas.
+**Step 6:** Monitor **WPM** (Words Per Minute) and **Accuracy** at the top.
 
-**Langkah 7:** Klik **Reset** buat mulai ulang.
+**Step 7:** Click **Reset** to try again.
 
 ## Features
 - 3 difficulty levels
 - WPM tracking
 - Accuracy percentage
 - Real-time color feedback
-- Timer
+- Automatic timer
 
 ## Tech
 HTML + CSS + JavaScript
