@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Typing Test</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',sans-serif;background:#1a1a2e;color:#fff;min-height:100vh}
+.onboard{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.88);z-index:1000;display:flex;justify-content:center;align-items:center}
+.onboard.hide{display:none}
+.ob{background:#16213e;border-radius:20px;padding:40px;max-width:480px;width:90%;text-align:center}
+.ob h2{color:#48dbfb;font-size:28px;margin-bottom:8px}
+.ob .steps{margin:25px 0;text-align:left;display:flex;flex-direction:column;gap:18px}
+.ob .s{display:flex;gap:14px;align-items:flex-start}
+.ob .s .n{width:32px;height:32px;border-radius:50%;background:#48dbfb;color:#000;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px}
+.ob .s h4{font-size:14px;margin-bottom:2px}
+.ob .s p{font-size:12px;color:#888;line-height:1.5}
+.ob button{padding:14px 40px;border:none;border-radius:10px;background:#48dbfb;color:#000;font-size:16px;font-weight:700;cursor:pointer}
+.ob .skip{color:#555;font-size:12px;cursor:pointer;margin-top:12px;display:inline-block}
+.app{display:none;max-width:700px;margin:0 auto;padding:30px 20px;text-align:center}
+.app.show{display:block}
+h1{margin-bottom:5px}h1 span{background:linear-gradient(90deg,#48dbfb,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub{color:#666;margin-bottom:25px;font-size:14px}
+.stats{display:flex;justify-content:center;gap:40px;margin-bottom:25px}
+.stat .val{font-size:36px;font-weight:700;color:#48dbfb}.stat .lbl{font-size:13px;color:#666}
+.text-display{background:#16213e;border-radius:16px;padding:25px;margin-bottom:20px;font-size:19px;line-height:1.9;font-family:monospace;text-align:left;min-height:100px}
+.text-display .ok{color:#00b894}.text-display .no{color:#e17055;text-decoration:underline}
+.text-display .cu{border-left:2px solid #48dbfb;animation:blink 1s infinite}.text-display .pd{color:#444}
+@keyframes blink{50%{border-color:transparent}}
+input[type=text]{width:100%;padding:16px;border:2px solid #333;border-radius:12px;background:#16213e;color:#fff;font-size:18px;font-family:monospace}
+input[type=text]:focus{outline:none;border-color:#48dbfb}
+.btns{display:flex;justify-content:center;gap:10px;margin-top:20px}
+.btns button{padding:10px 20px;border:1px solid #444;border-radius:8px;background:#16213e;color:#fff;cursor:pointer}
+.btns button:hover{border-color:#48dbfb}
+.btns button.active{background:#48dbfb;color:#000;border-color:#48dbfb}
+</style></head><body>
+<div class="onboard" id="onboard"><div class="ob">
+<h2>Typing Speed Test</h2><p style="color:#888;font-size:14px">How fast can you type?</p>
+<div class="steps">
+<div class="s"><div class="n">1</div><div><h4>Choose Difficulty</h4><p>Pick Easy (short words), Medium (sentences), or Hard (complex paragraphs).</p></div></div>
+<div class="s"><div class="n">2</div><div><h4>Type the Text</h4><p>Start typing in the input box. Green = correct, Red = mistake. Timer starts automatically.</p></div></div>
+<div class="s"><div class="n">3</div><div><h4>Beat Your Score</h4><p>Track your WPM (words per minute) and accuracy. Try to improve each round!</p></div></div>
+</div>
+<button onclick="start()">Start Typing</button>
+<div class="skip" onclick="start()">Skip</div>
+</div></div>
+<div class="app" id="app">
+<h1><span>Typing Speed Test</span></h1><p class="sub">Type the text below as fast as you can</p>
+<div class="stats"><div class="stat"><div class="val" id="wpm">0</div><div class="lbl">WPM</div></div><div class="stat"><div class="val" id="acc">100%</div><div class="lbl">Accuracy</div></div><div class="stat"><div class="val" id="tm">0</div><div class="lbl">Seconds</div></div></div>
+<div class="text-display" id="td"></div>
+<input type="text" id="inp" placeholder="Start typing here..." oninput="onType()" autofocus>
+<div class="btns"><button class="active" onclick="setLvl('easy',this)">Easy</button><button onclick="setLvl('medium',this)">Medium</button><button onclick="setLvl('hard',this)">Hard</button><button onclick="reset()">Reset</button></div>
+</div>
+<script>
+var texts={easy:"the quick brown fox jumps over the lazy dog. a stitch in time saves nine. actions speak louder than words.",medium:"programming is the art of telling another human being what one wants the computer to do. clean code always looks like it was written by someone who cares.",hard:"the best error message is the one that never shows up. debugging is twice as hard as writing the code in the first place. therefore if you write the code as cleverly as possible you are by definition not smart enough to debug it."};
+var txt='',started=false,startTime,timer,errors=0;
+function start(){document.getElementById('onboard').classList.add('hide');document.getElementById('app').classList.add('show');localStorage.setItem('tt_seen','1');loadText('easy')}
+if(localStorage.getItem('tt_seen')){document.getElementById('onboard').classList.add('hide');document.getElementById('app').classList.add('show')}
+function loadText(lvl){txt=texts[lvl||'easy'];reset()}
+function render(){
+var typed=document.getElementById('inp').value;var h='';
+for(var i=0;i<txt.length;i++){
+if(i<typed.length)h+=typed[i]===txt[i]?'<span class="ok">'+txt[i]+'</span>':'<span class="no">'+txt[i]+'</span>';
+else if(i===typed.length)h+='<span class="cu">'+txt[i]+'</span>';
+else h+='<span class="pd">'+txt[i]+'</span>';
+}
+document.getElementById('td').innerHTML=h;
+}
+function onType(){
+if(!started){started=true;startTime=Date.now();timer=setInterval(function(){var sec=Math.floor((Date.now()-startTime)/1000);document.getElementById('tm').textContent=sec},1000)}
+var typed=document.getElementById('inp').value;render();
+errors=0;for(var i=0;i<typed.length;i++)if(typed[i]!==txt[i])errors++;
+document.getElementById('acc').textContent=Math.max(0,Math.round((typed.length-errors)/Math.max(typed.length,1)*100))+'%';
+var mins=(Date.now()-startTime)/60000;var words=typed.split(' ').filter(function(w){return w}).length;
+document.getElementById('wpm').textContent=mins>0?Math.round(words/mins):0;
+if(typed.length>=txt.length){clearInterval(timer);document.getElementById('inp').disabled=true}
+}
+function setLvl(lvl,btn){document.querySelectorAll('.btns button').forEach(function(b){b.classList.remove('active')});btn.classList.add('active');loadText(lvl)}
+function reset(){clearInterval(timer);started=false;errors=0;document.getElementById('inp').value='';document.getElementById('inp').disabled=false;document.getElementById('wpm').textContent='0';document.getElementById('acc').textContent='100%';document.getElementById('tm').textContent='0';render()}
+</script></body></html>
